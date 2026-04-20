@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quán Cà Phê</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <button onclick="toggleCart()">🛒  Giỏ hàng</button>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 style="color: yellow;">Quán Cà Phê</h1>
+    <p>Chào mừng khách hàng đến với quán của chúng tôi</p>
+<input
+type="text"
+id="search"
+placeholder="🔍 Tìm món..."
+oninput="searchProduct()">
+    <h2>Menu</h2>
+    <div class="menu" id="menu"></div>
+
+    <div id="cartPopup">
+    <button class="back-btn" onclick="toggleCart()">⬅️ Quay lại</button>
+    <h2>🛒 Giỏ hàng</h2>
+    <div id="cart"></div>
+    <h3 id="total"></h3>
+    <button onclick="clearCart()">🗑 Xoá tất cả giỏ hàng</button>
+<input type="text" id="name" placeholder="Tên khách hàng"><br>
+<input type="text" id="phone" placeholder="số điện thoại"><br>
+<input type="text" id="address" placeholder="Địa chỉ"><br>
+    <button onclick="placeOrder()">✅ Đặt hàng</button>
+</div>
+
+<!-- QR code đặt ngoài -->
+<div id="qrcode"></div>
+
+    <h2>Liên hệ</h2>
+    <p>SĐT: 0394803697</p>
+    <p>Địa chỉ: 268/17 Nguyễn Tiểu La Quận 10</p>
+
+    <button onclick="window.location.href='tel:0394803697'">
+        Gọi ngay
+    </button>
+
+</div>
+
+<script src="js/main.js"></script>
+<div id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script> 
+new QRCode(document.getElementById("qrcode"), {
+    text: "https://your-link-here.com",
+    width: 150,
+    height: 150
+});
+</script>
+
+</body>
+</html>
